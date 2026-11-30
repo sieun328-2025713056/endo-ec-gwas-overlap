@@ -1,0 +1,403 @@
+{
+  "title": "Source data for covariance-aware genetic-correlation equality tests",
+  "version_date": "2026-11-23",
+  "matrix_order": [
+    "ENDO-EC",
+    "ADENO-EC",
+    "NOADENO-EC"
+  ],
+  "contrast_matrix": [
+    [
+      1,
+      -1,
+      0
+    ],
+    [
+      1,
+      0,
+      -1
+    ]
+  ],
+  "matrix_inputs": [
+    {
+      "result": "allEC_b100",
+      "outcome": "allEC",
+      "specification": "blocks_100",
+      "blocks": 100,
+      "r": [
+        0.10826223246363709,
+        0.320477253312979,
+        0.236477204306571
+      ],
+      "V": [
+        [
+          0.0038840701221288187,
+          0.004128174636521081,
+          0.004008645066374656
+        ],
+        [
+          0.004128174636521079,
+          0.01096078714947264,
+          0.003361522047341002
+        ],
+        [
+          0.004008645066374657,
+          0.0033615220473410027,
+          0.016018333036292583
+        ]
+      ],
+      "S2B_reference": {
+        "Q": 8.928511,
+        "P": 0.01151326
+      },
+      "matrix_provenance": "Original saved rgmodel RDS, received as original bytes and verified by MD5",
+      "source_object": "rgmodel_allEC_b100.rds",
+      "source_MD5": "23ca8001528dea13e3b8db6c73ae453f"
+    },
+    {
+      "result": "EEC_b100",
+      "outcome": "EEC",
+      "specification": "blocks_100",
+      "blocks": 100,
+      "r": [
+        0.10062248322984751,
+        0.36380745006192766,
+        0.2798280987939029
+      ],
+      "V": [
+        [
+          0.004643819872085243,
+          0.004494974967652034,
+          0.004267679449027549
+        ],
+        [
+          0.004494974967652035,
+          0.013511006723544905,
+          0.004022903950189814
+        ],
+        [
+          0.0042676794490275494,
+          0.004022903950189814,
+          0.01939498802599757
+        ]
+      ],
+      "S2B_reference": {
+        "Q": 9.693569,
+        "P": 0.007853592
+      },
+      "matrix_provenance": "Original saved rgmodel RDS, received as original bytes and verified by MD5",
+      "source_object": "rgmodel_EEC_b100.rds",
+      "source_MD5": "89f0c34d1bfeb1a7fb504d08cbe7ae22"
+    },
+    {
+      "result": "allEC_b200",
+      "outcome": "allEC",
+      "specification": "baseline",
+      "blocks": 200,
+      "r": [
+        0.10826223287453371,
+        0.32047725331996857,
+        0.23647720457590893
+      ],
+      "V": [
+        [
+          0.00402740668950373,
+          0.00406062563799488,
+          0.0028127698600740173
+        ],
+        [
+          0.004060625637994881,
+          0.011233706283165395,
+          0.0018202376699810612
+        ],
+        [
+          0.002812769860074016,
+          0.0018202376699810615,
+          0.015374835214796281
+        ]
+      ],
+      "S2B_reference": {
+        "Q": 8.155546,
+        "P": 0.016945159
+      },
+      "matrix_provenance": "Original saved rgmodel RDS, received as original bytes and verified by MD5",
+      "source_object": "rgmodel_allEC.rds",
+      "source_MD5": "bd82aed8bf81a946a852ea11ce3a7f04"
+    },
+    {
+      "result": "EEC_b200",
+      "outcome": "EEC",
+      "specification": "baseline",
+      "blocks": 200,
+      "r": [
+        0.10062248327434707,
+        0.36380745043583657,
+        0.2798280961561264
+      ],
+      "V": [
+        [
+          0.005010211055143413,
+          0.005144473538698238,
+          0.0031486644772230165
+        ],
+        [
+          0.005144473538698239,
+          0.014468766978028302,
+          0.002802777861509753
+        ],
+        [
+          0.0031486644772230165,
+          0.002802777861509753,
+          0.019082025421013477
+        ]
+      ],
+      "S2B_reference": {
+        "Q": 9.632358,
+        "P": 0.008097669
+      },
+      "matrix_provenance": "Original saved rgmodel RDS, received as original bytes and verified by MD5",
+      "source_object": "rgmodel_EEC.rds",
+      "source_MD5": "8ecc87a45396d5b8bdccd7f86c8c810f"
+    },
+    {
+      "result": "allEC_b400",
+      "outcome": "allEC",
+      "specification": "blocks_400",
+      "blocks": 400,
+      "r": [
+        0.10826223231427032,
+        0.3204772529075416,
+        0.2364772047078339
+      ],
+      "V": [
+        [
+          0.003897328791371677,
+          0.003446143964691681,
+          0.0027897789829060687
+        ],
+        [
+          0.0034461439646916807,
+          0.010378310028065236,
+          0.0020807223034494545
+        ],
+        [
+          0.002789778982906069,
+          0.002080722303449455,
+          0.015927752595468456
+        ]
+      ],
+      "S2B_reference": {
+        "Q": 7.391637,
+        "P": 0.02482712
+      },
+      "matrix_provenance": "Original saved rgmodel RDS, received as original bytes and verified by MD5",
+      "source_object": "rgmodel_allEC_b400.rds",
+      "source_MD5": "05f39df2016de8a3d7090deb035d3c89"
+    },
+    {
+      "result": "EEC_b400",
+      "outcome": "EEC",
+      "specification": "blocks_400",
+      "blocks": 400,
+      "r": [
+        0.1006224883689918,
+        0.3638074543259828,
+        0.2798280955914468
+      ],
+      "V": [
+        [
+          0.004811288094896973,
+          0.004556151009726414,
+          0.0025833264241182834
+        ],
+        [
+          0.004556151009726414,
+          0.014321597717341298,
+          0.0019103732218012986
+        ],
+        [
+          0.0025833264241182834,
+          0.001910373221801299,
+          0.01904836782915317
+        ]
+      ],
+      "S2B_reference": {
+        "Q": 8.84906,
+        "P": 0.01197984
+      },
+      "matrix_provenance": "Original saved rgmodel RDS, received as original bytes and verified by MD5",
+      "source_object": "rgmodel_EEC_b400.rds",
+      "source_MD5": "cb976fc677bd7ab21bd0678e64c9ad8f"
+    },
+    {
+      "result": "allEC_maf05",
+      "outcome": "allEC",
+      "specification": "maf05",
+      "blocks": 200,
+      "r": [
+        0.11132821107098603,
+        0.32047725323689924,
+        0.23647720491371785
+      ],
+      "V": [
+        [
+          0.004244154629165604,
+          0.0038607420704688073,
+          0.0032068260635054564
+        ],
+        [
+          0.003860742070468808,
+          0.011233706316348561,
+          0.001820237672418145
+        ],
+        [
+          0.003206826063505455,
+          0.001820237672418145,
+          0.015374835196098413
+        ]
+      ],
+      "S2B_reference": {
+        "Q": 7.411255,
+        "P": 0.02458479
+      },
+      "matrix_provenance": "Re-created on 2026-11-23 from stored 2026-11-06 MAF LDSC inputs; not an original historical downstream RDS.",
+      "source_object": "rgmodel_allEC_maf05_recreated.rds",
+      "source_MD5": "f2d1755e6db279f35eb54149bb7231ce"
+    },
+    {
+      "result": "EEC_maf05",
+      "outcome": "EEC",
+      "specification": "maf05",
+      "blocks": 200,
+      "r": [
+        0.11003657139487272,
+        0.3638074496243152,
+        0.27982809406542775
+      ],
+      "V": [
+        [
+          0.005376617262644777,
+          0.0051399997931389635,
+          0.0037312187248072963
+        ],
+        [
+          0.005139999793138964,
+          0.014468767334511558,
+          0.002802777904671396
+        ],
+        [
+          0.0037312187248072955,
+          0.002802777904671396,
+          0.019082025495249632
+        ]
+      ],
+      "S2B_reference": {
+        "Q": 8.82147,
+        "P": 0.01214624
+      },
+      "matrix_provenance": "Re-created on 2026-11-23 from stored 2026-11-06 MAF LDSC inputs; not an original historical downstream RDS.",
+      "source_object": "rgmodel_EEC_maf05_recreated.rds",
+      "source_MD5": "bc083e99453895bc7409df8a71324ad4"
+    }
+  ],
+  "S2C_references": [
+    {
+      "specification": "baseline",
+      "outcome": "allEC",
+      "contrast": "ENDO-ADENO",
+      "P": 0.012022315,
+      "Holm_P_6": 0.06011158
+    },
+    {
+      "specification": "baseline",
+      "outcome": "allEC",
+      "contrast": "ENDO-NOADENO",
+      "P": 0.274674547,
+      "Holm_P_6": 0.82402364
+    },
+    {
+      "specification": "baseline",
+      "outcome": "allEC",
+      "contrast": "ADENO-NOADENO",
+      "P": 0.579397615,
+      "Holm_P_6": 1.0
+    },
+    {
+      "specification": "baseline",
+      "outcome": "EEC",
+      "contrast": "ENDO-ADENO",
+      "P": 0.006044072,
+      "Holm_P_6": 0.03626443
+    },
+    {
+      "specification": "baseline",
+      "outcome": "EEC",
+      "contrast": "ENDO-NOADENO",
+      "P": 0.179144092,
+      "Holm_P_6": 0.71657637
+    },
+    {
+      "specification": "baseline",
+      "outcome": "EEC",
+      "contrast": "ADENO-NOADENO",
+      "P": 0.615411396,
+      "Holm_P_6": 1.0
+    },
+    {
+      "specification": "maf05",
+      "outcome": "allEC",
+      "contrast": "ENDO-ADENO",
+      "P": 0.01755862,
+      "Holm_P_6": 0.0877931
+    },
+    {
+      "specification": "maf05",
+      "outcome": "allEC",
+      "contrast": "ENDO-NOADENO",
+      "P": 0.276126544,
+      "Holm_P_6": 0.82837963
+    },
+    {
+      "specification": "maf05",
+      "outcome": "allEC",
+      "contrast": "ADENO-NOADENO",
+      "P": 0.579397617,
+      "Holm_P_6": 1.0
+    },
+    {
+      "specification": "maf05",
+      "outcome": "EEC",
+      "contrast": "ENDO-ADENO",
+      "P": 0.009466791,
+      "Holm_P_6": 0.05680075
+    },
+    {
+      "specification": "maf05",
+      "outcome": "EEC",
+      "contrast": "ENDO-NOADENO",
+      "P": 0.192784159,
+      "Holm_P_6": 0.77113664
+    },
+    {
+      "specification": "maf05",
+      "outcome": "EEC",
+      "contrast": "ADENO-NOADENO",
+      "P": 0.615411392,
+      "Holm_P_6": 1.0
+    }
+  ],
+  "verification_environment": {
+    "R": "4.3.3",
+    "GenomicSEM": "0.0.5",
+    "lavaan": "0.6-19",
+    "GenomicSEM_commit": "da95d431a4709693d07eae55e172ade55526948b",
+    "recorded_at_KST": "2026-11-23 13:17:02.784103",
+    "evidence_files": [
+      "sessionInfo_this_run.txt",
+      "package_this_run.txt"
+    ]
+  },
+  "scope": "Eight outcome-by-specification r/V inputs for downstream Wald calculations. Original saved baseline/block objects and explicitly re-created MAF objects are distinguished.",
+  "Holm_family": "Six contrasts across both outcomes, separately within baseline and within MAF specifications.",
+  "provenance_limit": "The verification commit is documented; the exact commit used to generate original historical RDS objects has not been independently established."
+}

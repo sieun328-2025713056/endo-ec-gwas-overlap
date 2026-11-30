@@ -15,7 +15,7 @@ This workflow uses GWAS summary statistics and should be interpreted within the 
 - Primary inference used two covariance-aware omnibus Wald tests, one for all-histology endometrial cancer and one for endometrioid endometrial cancer.
 - The Bonferroni threshold across the two primary omnibus tests was P < 0.025.
 - GenomicSEM `rgmodel()` estimates (`R`) and their sampling covariance matrix (`V_R`) were used for omnibus and pairwise contrasts.
-- Holm correction was applied jointly across six post-hoc pairwise comparisons.
+- Holm correction was applied jointly across six baseline pairwise comparisons; the six MAF comparisons form a separate family. Reported confidence intervals are nominal.
 - Earlier covariance-ignoring approximate difference tests were exploratory and are not the final inferential basis.
 - Both primary omnibus tests met the corrected significance threshold, but individual pairwise findings showed limited robustness.
 - The ENDO-only `--maf-min 0.05` sensitivity analysis retained omnibus P values below 0.025. No individual pairwise contrast survived Holm correction in this sensitivity analysis.
@@ -32,7 +32,7 @@ This workflow uses GWAS summary statistics and should be interpreted within the 
 - Of these 45 regions, 22 were detected in more than one phenotype-pair comparison.
 - Multiple detections arise from dependent comparisons and should not be interpreted as independent replication.
 - Recurrent-locus detection patterns are descriptive and sensitive to statistical power, phenotype definitions, and detection thresholds.
-- Labels such as pan-spectrum or adenomyosis/overall-endometriosis-aligned describe observed detection patterns, not established biological specificity.
+- `Detection_pattern` records the phenotypes and outcomes detected in each region. It does not establish biological specificity or replace a formal comparison of regional effect sizes.
 - Non-detection does not establish the absence of a genetic effect.
 
 ## Colocalization interpretation

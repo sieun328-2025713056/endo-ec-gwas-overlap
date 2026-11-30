@@ -3,11 +3,17 @@
 
 ## Scope
 
-This repository documents the GWAS summary-statistics workflow used to investigate genetic overlap between endometriosis-spectrum phenotypes and endometrial cancer.
+This repository documents the GWAS summary-statistics workflow used to investigate genetic overlap between endometriosis and adenomyosis phenotypes and endometrial cancer.
 
 The public repository is not a self-contained computational environment. Reproduction requires the original GWAS summary statistics, reference resources, software dependencies, and intermediate files that are not distributed here.
 
 Historical scripts are retained where useful for provenance. The final inferential methods and exploratory follow-up are distinguished from earlier analyses.
+
+## Verification from preserved estimates
+
+Run `python3 reproducibility/wald/verify_wald.py` from the repository root. It reads the adjacent `core_inputs.json`, recalculates eight omnibus tests and twelve baseline/MAF contrasts, and checks the reported results within their displayed rounding. Only Python's standard library is required. The source vectors, covariance matrices, and verification code are preserved from the supplementary Wald archive.
+
+The submission Supplement supplies all 16 TSVs (15 scientific-result tables and S5 nomenclature) and the full Wald archive, including RDS objects. This repository includes only the compact JSON/verifier pair for this route. Saved-matrix verification does not rerun GWAS processing, LDSC, or GenomicSEM.
 
 ## Raw data not included
 
@@ -35,7 +41,7 @@ These are local analysis filenames, not necessarily the original provider filena
 
 ## Analysis structure
 
-The investigation includes three endometriosis-spectrum phenotypes:
+The investigation includes three endometriosis and adenomyosis phenotypes:
 
 1. Overall endometriosis excluding 23andMe
 2. Adenomyosis
@@ -48,7 +54,7 @@ Each was evaluated against:
 
 The analysis hierarchy was:
 
-1. PRIMARY: genome-wide LDSC genetic correlations and covariance-aware heterogeneity testing
+1. PRIMARY: two covariance-aware omnibus equality tests; six bivariate LDSC correlations provide descriptive context
 2. SECONDARY: six matched conjunctional FDR analyses and regional detection-pattern classification
 3. EXPLORATORY: selected chr12 colocalization and GTEx V10 annotation
 
@@ -72,7 +78,7 @@ The two primary omnibus tests were evaluated using Bonferroni correction:
 - Number of primary tests: 2
 - Significance threshold: P < 0.025
 
-Six post-hoc pairwise contrasts, three for each cancer outcome, were evaluated with a single Holm correction across all six tests.
+Six post-hoc pairwise contrasts, three for each cancer outcome, were evaluated with a single Holm correction across all six baseline tests. The six MAF-restricted contrasts form a separate Holm family. Reported confidence intervals are nominal, not multiplicity-adjusted.
 
 ### Final primary results
 
@@ -225,7 +231,7 @@ This script can optionally export SNP-level posterior tables when explicitly ena
 - `scripts/00_config.sh`: configuration and path overrides
 - `scripts/03_harmonize_conjfdr_inputs.sh`: harmonization utilities
 - `scripts/04_prepare_pleiofdr_mat_inputs.sh`: MATLAB input preparation
-- `scripts/05_prepare_decomposition_common_snps.sh`: common-SNP preparation
+- `scripts/05_prepare_decomposition_common_snps.sh`: verifies existing common-SNP lists and MAT inputs; does not generate the original common inputs
 - `scripts/06_run_coloc_chr12_rs9668810.R`: historical colocalization implementation
 - `scripts/07_make_ldsc_tables_from_logs.py`: LDSC summaries and historical approximate comparisons
 - `scripts/08_collect_decomp_raw_loci.py`: lead-SNP record collection
@@ -242,9 +248,9 @@ The historical approximate contrast calculations in script 07 are not the final 
 
 Scripts 12-15 were added to improve transparency and reproducibility. They should not be represented as the unchanged original execution scripts.
 
-Scripts 12-15 passed R syntax parsing.
+Earlier versions of scripts 12–15 were recorded as passing R syntax parsing, and an earlier script 15 execution passed its reported-value comparisons. Scripts 13 and 15 now check package versions and loaded paths before model calculations; their calculation bodies are unchanged. The edited guards received static review only because Rscript was unavailable. These copies were not parsed or executed in R. Script 14 has not been independently rerun end-to-end after its repository adjustments.
 
-Script 15 was executed and its reported-value comparisons passed. The modified copies of scripts 13 and 14 have not been established as independently rerun end-to-end after their public-repository adjustments.
+Script 02 does not generate four-trait LDSC objects. The original baseline/block generation commands and four block-specific LDSC objects required by script 13 are not supplied. The supplementary archive contains fitted baseline/block `rgmodel` objects and two stored MAF LDSC objects. A fitted `rgmodel` object must not be substituted for an LDSC input. The compact Python route uses the saved matrices directly.
 
 ## Execution environment and file paths
 
@@ -257,7 +263,7 @@ The validated GenomicSEM environment included:
 
 An exact complete software lockfile has not been established.
 
-GenomicSEM package startup produced 23 warnings during the MAF verification run; their individual contents have not yet been reviewed.
+The 9 November 2026 validation record left its startup warnings unclassified. In the separate 23 November verification run, all 23 captured warnings were namespace import-replacement messages; none concerned convergence, nonpositive matrices, smoothing, or invalid standard errors. This later classification does not establish the individual earlier-run warnings. See [maf05_rgmodel_validation.md](maf05_rgmodel_validation.md).
 
 Scripts may depend on external tools, upstream results, and local configuration. Availability of source data and software must be verified before independent execution.
 
@@ -265,7 +271,10 @@ For the MAF verification script:
 
 - `RUN_MAF05_VERIFICATION=1` enables execution
 - `MAF_LDSC_DIR` can override the directory containing saved MAF LDSC RDS files
-- `GSEM_LIB` can specify the R package library location
+- `GSEM_LIB` can specify the library root containing GenomicSEM
+- `LAVAAN_LIB` can separately specify the library root containing lavaan
+
+Scripts 13 and 15 require GenomicSEM 0.0.5 and lavaan 0.6-19, load lavaan first, and verify the loaded package paths. These checks do not constitute a complete dependency lockfile or establish the package commit used for the original historical objects.
 
 For the final colocalization reference script, relevant environment settings include:
 
@@ -281,6 +290,10 @@ Posterior output is optional and must be explicitly enabled.
 GTEx V10 analyses were exploratory.
 
 The public workflow includes scripts for rs9668810 regional eQTL follow-up and targeted uterus eQTL auditing.
+
+The dynamic `significance` field compares a returned P value with a returned threshold; only SSPN had such a threshold among the four preserved uterus results. A missing threshold remains undetermined. The later `final_status` instead records whether the gene–variant–uterus association appears in the queried significant single-tissue eQTL endpoint. Absence from that endpoint does not mean every dynamic P value was tested against an available threshold.
+
+The manuscript's additional sQTL, ieQTL, and isQTL checks refer to a historical GTEx V10 portal record dated 14 July 2026. Those categories are not queried by the automated eQTL scripts. The original portal screenshot/export is not included here; the statement is attributed to the historical record. Portal non-detection does not establish biological absence of a regulatory effect.
 
 eQTL association does not establish causal mediation, a causal gene, or a disease-relevant tissue of action.
 

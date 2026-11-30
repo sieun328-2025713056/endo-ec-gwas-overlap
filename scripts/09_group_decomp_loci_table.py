@@ -61,7 +61,7 @@ HEADER = [
     "Detected_exposures",
     "Detected_outcomes",
     "Directions_in_group",
-    "Classification",
+    "Detection_pattern",
     "ADENO_ALL_EC",
     "ADENO_EEC",
     "OVERALL_ENDO_ALL_EC",
@@ -87,6 +87,13 @@ def verify_existing_table(path: str) -> int:
             fail(f"Could not read header from: {path}")
 
         missing = [c for c in HEADER if c not in reader.fieldnames]
+        if "Detection_pattern" in missing and "Classification" in reader.fieldnames:
+            fail(
+                f"Legacy column 'Classification' found in {path}; this verifier "
+                "requires the neutral 'Detection_pattern' column. Use regenerated "
+                "output from the saved lead-SNP records or a reviewed migration. "
+                "The existing file was not modified."
+            )
         if missing:
             fail(f"Missing required columns in {path}: {missing}")
 
@@ -148,27 +155,19 @@ def classify(group_rows):
     exposures = set(r["Exposure"] for r in group_rows)
     outcomes = set(r["Outcome"] for r in group_rows)
 
-    has_adeno = "ADENO" in exposures
-    has_overall = "OVERALL_ENDO" in exposures
-    has_woadeno = "ENDO_WO_ADENO" in exposures
-
-    both_outcomes = "ALL_EC" in outcomes and "EEC" in outcomes
-
-    if has_adeno and has_overall and has_woadeno:
-        cls = "pan-spectrum"
-    elif has_adeno and has_overall and not has_woadeno:
-        cls = "ADENO/overall-aligned"
-    elif has_adeno and not has_overall and not has_woadeno:
-        cls = "adenomyosis-biased candidate"
-    elif has_woadeno and not has_adeno:
-        cls = "endometriosis-core candidate"
-    else:
-        cls = "inconclusive"
-
-    if not both_outcomes:
-        cls = cls + "; single-outcome only"
-
-    return cls
+    exposure_labels = [
+        ("OVERALL_ENDO", "overall ENDO"),
+        ("ADENO", "ADENO"),
+        ("ENDO_WO_ADENO", "NOADENO"),
+    ]
+    outcome_labels = [("ALL_EC", "allEC"), ("EEC", "EEC")]
+    detected_exposures = " + ".join(
+        label for key, label in exposure_labels if key in exposures
+    )
+    detected_outcomes = " + ".join(
+        label for key, label in outcome_labels if key in outcomes
+    )
+    return f"Detected: {detected_exposures}; outcomes: {detected_outcomes}"
 
 
 def group_rows(rows):
@@ -230,7 +229,7 @@ def rebuild_table():
             "Detected_exposures": ";".join(exposures),
             "Detected_outcomes": ";".join(outcomes),
             "Directions_in_group": ";".join(directions),
-            "Classification": classify(rows_in_group),
+            "Detection_pattern": classify(rows_in_group),
             "ADENO_ALL_EC": pair_cells["ADENO_ALL_EC"],
             "ADENO_EEC": pair_cells["ADENO_EEC"],
             "OVERALL_ENDO_ALL_EC": pair_cells["OVERALL_ENDO_ALL_EC"],

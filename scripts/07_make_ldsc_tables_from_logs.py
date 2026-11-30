@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Historical LDSC log summaries and descriptive bivariate comparisons.
+# The covariance-ignoring difference tests below are retained for provenance;
+# final primary omnibus and pairwise inference is in 12_rgmodel_final_tests.R.
 import csv
 import glob
 import math
@@ -87,9 +90,10 @@ with open(os.path.join(TABLES, "table_s2_ldsc_rg_from_logs.tsv"), "w", newline="
     w = csv.DictWriter(f, fieldnames=fieldnames, delimiter="\t")
     w.writeheader(); w.writerows(rg_rows)
 
-# Multiple-testing correction across the six primary cross-trait rg tests.
-# Benjamini-Hochberg FDR is supportive; Bonferroni correction across six
-# primary tests (alpha = 0.05 / 6) defines the primary significance threshold.
+# Historical multiple-testing summary across the six bivariate rg tests.
+# BH-FDR and the six-comparison Bonferroni flag are descriptive context.
+# The final primary analysis uses two covariance-aware omnibus tests in script 12.
+# Historical variable names and calculations are preserved below.
 
 primary_comparisons = [
     ("rg_adenomyosis_EUR_allEC", "Adenomyosis", "All-histology EC"),
@@ -157,6 +161,7 @@ with open(
 # Approximate between-phenotype rg difference tests within each EC outcome.
 # These tests use sqrt(SE1^2 + SE2^2) and therefore do not model covariance
 # arising from the shared EC GWAS or non-independent endometriosis estimates.
+# These historical outputs must not replace the final covariance-aware tests.
 
 phenotype_pairs = [
     ("Adenomyosis", "Overall endometriosis"),

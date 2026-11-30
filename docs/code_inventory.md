@@ -3,11 +3,17 @@
 
 ## Overview
 
-This document describes the public scripts and their roles in the endometriosis-spectrum and endometrial cancer GWAS workflow.
+This document describes the public scripts and their roles in the endometriosis, adenomyosis, and endometrial cancer GWAS workflow.
 
-The repository contains original workflow scripts, historical exploratory analyses, and newly added final-analysis reference and verification scripts.
+The repository contains original workflow scripts, historical exploratory analyses, and final-analysis reference and verification scripts.
 
 Scripts do not necessarily reproduce the complete study independently. Several require source GWAS data, external reference resources, or previously generated intermediate files that are not distributed in this repository.
+
+## Saved-matrix verification
+
+From the repository root, run `python3 reproducibility/wald/verify_wald.py`. The script reads the adjacent `core_inputs.json` and checks eight omnibus results and twelve baseline/MAF contrasts using Python's standard library. The two files preserve the corresponding contents of the supplementary Wald archive. This route does not fit GenomicSEM models or rerun LDSC.
+
+The submission Supplement supplies the 15 scientific-result TSVs, S5 nomenclature TSV, and complete Wald archive, including saved RDS objects. Those assets are not mirrored in this repository.
 
 ## Configuration
 
@@ -17,7 +23,7 @@ Scripts do not necessarily reproduce the complete study independently. Several r
 
 - `scripts/01_prepare_project_and_ldsc_inputs.sh`: checks source GWAS inputs and prepares endometrial cancer summary statistics for LDSC.
 
-- `scripts/02_run_ldsc_qc_and_rg.sh`: performs LDSC summary-statistics munging, SNP-heritability QC, and six bivariate genetic-correlation analyses across three endometriosis-spectrum phenotypes and two endometrial cancer outcomes.
+- `scripts/02_run_ldsc_qc_and_rg.sh`: performs LDSC summary-statistics munging, SNP-heritability QC, and six bivariate genetic-correlation analyses across three endometriosis and adenomyosis phenotypes and two endometrial cancer outcomes. It does not create the four-trait GenomicSEM inputs or run the three contextual phenotype–phenotype comparisons.
 
 - `scripts/07_make_ldsc_tables_from_logs.py`: extracts LDSC QC and genetic-correlation results from existing logs. It also calculates historical Benjamini-Hochberg corrections and approximate genetic-correlation difference tests.
 
@@ -33,14 +39,14 @@ The script uses genetic correlations from `R` and their sampling covariance from
 
 Two primary omnibus tests are evaluated using a Bonferroni threshold of P < 0.025.
 
-Six post-hoc pairwise contrasts are corrected jointly using the Holm method.
+Six baseline post-hoc pairwise contrasts are corrected jointly using the Holm method. The six MAF contrasts form a separate Holm family; confidence intervals are nominal.
 
 Required intermediate files:
 
 - `results/rgmodel_allEC.rds`
 - `results/rgmodel_EEC.rds`
 
-These intermediate files are not distributed in this repository.
+These intermediate files are not distributed in this repository. Preserved copies are in `Source_Objects/` within the supplementary Wald archive; script 12 expects the working-directory paths above.
 
 ## LDSC block-sensitivity analysis
 
@@ -48,9 +54,9 @@ These intermediate files are not distributed in this repository.
 
 The modified public script does not save or overwrite GenomicSEM RDS outputs.
 
-It requires previously generated LDSC RDS files and the appropriate R environment.
+It requires `results/ldsc_allEC_b100.rds`, `results/ldsc_allEC_b400.rds`, `results/ldsc_EEC_b100.rds`, and `results/ldsc_EEC_b400.rds`. These block-specific LDSC inputs are not supplied. The fitted block `rgmodel` objects in the Supplement cannot substitute for them. Block labels in this script do not configure or rerun LDSC.
 
-The public copy passed syntax parsing but has not been independently rerun end-to-end following its repository adjustments.
+An earlier copy was recorded as passing syntax parsing. The current package-selection guards received static review only; the calculation body is unchanged.
 
 ## ENDO-only MAF sensitivity verification
 
@@ -70,9 +76,9 @@ The verification script:
 
 Execution requires `RUN_MAF05_VERIFICATION=1`.
 
-Optional settings include `GSEM_LIB` and `MAF_LDSC_DIR`.
+`MAF_LDSC_DIR` selects the stored inputs, including the two MAF LDSC objects supplied in the supplementary archive's `Source_Objects/` directory. `GSEM_LIB` and `LAVAAN_LIB` select separate R library roots. Scripts 13 and 15 require GenomicSEM 0.0.5 and lavaan 0.6-19 and check the loaded package paths before reading model inputs.
 
-The downstream verification was executed successfully and matched the reported results within an absolute tolerance of 1e-5.
+The earlier verification matched the reported results within an absolute tolerance of 1e-5. That execution does not validate the subsequently added package-selection guards.
 
 See `docs/maf05_rgmodel_validation.md`.
 
@@ -92,11 +98,13 @@ The public workflow does not independently regenerate every upstream pleioFDR de
 
 ## conjFDR locus collection and grouping
 
-- `scripts/08_collect_decomp_raw_loci.py`: collects pair-specific conjFDR locus records into a standardized table.
+- `scripts/08_collect_decomp_raw_loci.py`: verifies or optionally collects pair-specific conjFDR locus records into a standardized table.
 
 - `scripts/09_group_decomp_loci_table.py`: groups lead-SNP records by chromosome and genomic proximity and summarizes detection patterns across phenotype-pair comparisons.
 
-The final regional classification comprised:
+Script 09 uses the neutral `Detection_pattern` column, recording detected phenotypes and outcomes. It rejects legacy `Classification`-only tables. Rebuilding requires the saved lead records and `RUN_REBUILD=1`.
+
+The final regional grouping comprised:
 
 - 92 lead-SNP records
 - 45 grouped genomic regions
@@ -154,13 +162,11 @@ The public copy passed syntax parsing, but an independent end-to-end rerun after
 
 These analyses are exploratory functional annotations rather than experimental validation.
 
+The automated scripts query eQTL endpoints. Historical portal checks of other QTL categories and the distinction between dynamic thresholds and significant-endpoint membership are described in [reproducibility_notes.md](reproducibility_notes.md).
+
 ## Validation status
 
-The final-analysis reference scripts `12–15` passed R syntax parsing.
-
-The MAF verification script `15` was executed successfully against saved LDSC inputs.
-
-The modified public copies of scripts `13` and `14` have not been independently validated end-to-end following their repository adjustments.
+Earlier versions of scripts 12–15 were recorded as passing R syntax parsing, and an earlier script 15 execution reproduced selected reported values. The separate 23 November 2026 saved-object verification checked eight omnibus results and twelve baseline/MAF contrasts. Scripts 13 and 15 now include package-selection guards; those edited copies were statically reviewed, not parsed or executed in R. Script 14 has not been independently rerun end-to-end following its repository adjustments.
 
 The repository does not provide a fully verified one-command reproduction of the entire analytical workflow.
 
